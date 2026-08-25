@@ -10,7 +10,7 @@ https://colab.research.google.com/drive/1vwl-DE2lOGyzlA07TPlE0clTaTdQGz4I?usp=sh
 ## Files
 | File | Purpose |
 |------|---------|
-| `Phishing_Email_Classifier.ipynb` | **Main deliverable** — upload to Google Colab and run. Self-contained (generates its own 1,600-email dataset, no Kaggle needed). |
+| `Phishing_Email_Classifier.ipynb` | Self-contained (generates its own 1,600-email dataset, no Kaggle needed). |
 | `24075A6710 ELA Report.pdf` | 3-page project report. 
 
 ## How to run in Google Colab
