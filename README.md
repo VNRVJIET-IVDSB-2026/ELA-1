@@ -1,26 +1,70 @@
-**DEPARTMENT OF CSE-CyS,DS and AI&DS
-DEEP LEARNING APPLICATIONS -ELA-1**
+# ELA-1: Phishing & Malicious Email Classifier
 
-**1. PROBLEM STATEMENT**
-You are tasked with building a Deep Learning-based pipeline that integrates with textual email data 
-(simulating a Gmail inbox environment). Your system must accept raw email text payloads and accurately 
+
+## Submission Details
+
+| Field | Details |
+|-------|---------|
+| **Name** | Pulluri Pranavi |
+| **Roll Number** | 23071A67B9 |
+| **Department** | CSE-DS, CyS and AI&DS |
+| **Assignment** | ELA-1 — Deep Learning Applications |
+| **Track** | Track 1: Phishing & Malicious Email Classifier (Security Focus) |
+
+---
+
+## 📓 Colab Notebook (Source Code)
+
+> 🔗 **[Click here to open the Google Colab Notebook](https://drive.google.com/file/d/1CmOpUQldmJi92PZqC_IXlXFiz6btzCN2/view?usp=drive_link)**
+
+
+---
+
+## 📋 Problem Statement
+
+**DEPARTMENT OF CSE-DS, CyS AND AI&DS — DEEP LEARNING APPLICATIONS — ELA-1**
+
+You are tasked with building a Deep Learning-based pipeline that integrates with textual email data
+(simulating a Gmail inbox environment). Your system must accept raw email text payloads and accurately
 classify them into distinct operational categories to automate inbox management.
 
-Choose ONE of the following implementations:
-- Track 1: Phishing & Malicious Email Classifier (Security Focus)
-- Track 2: Customer Sentiment & Urgency Router (Customer Experience Focus)
+**Track 1 chosen:** Phishing & Malicious Email Classifier (Security Focus)
 
-**2. TECHNICAL REQUIREMENTS & CONSTRAINTS**
-Dataset: You may use public datasets like the 'Enron Email Dataset' (Kaggle), 'SMS Spam Collection' 
-  adapted for emails, or generate a synthetic dataset of at least 1,500 labeled emails.
-Framework: Python 3.x using TensorFlow/Keras or PyTorch.
-Baseline Architecture: Implement at least one sequential model (LSTM or GRU) OR fine-tune a pre-trained 
-  Transformer model (BERT / DistilBERT from Hugging Face).
-Hardware Constraint: Utilize free-tier Google Colab (T4 GPU acceleration) for training if using Transformers.
+---
 
-**3. DELIVERABLES**
-- Source Code: A Google Colab notebook link containing well-commented code, with public access enabled.
-Project Report: A concise 3-page PDF outlining:
-  * Abstract & Data Preprocessing workflow (Text cleaning, tokenisation, padding/truncation).
-  * Model Architecture Diagram and hyperparameter choices.
-  * Evaluation Metrics (Loss/Accuracy curves, Confusion Matrix, and F1-Score).
+## 📊 Dataset
+
+**SMS Spam Collection Dataset** (UCI Machine Learning Repository)  
+Adapted to simulate email inbox payloads with phishing-style subject lines.
+
+| Split | Samples | Legitimate | Phishing |
+|-------|---------|-----------|---------|
+| Train | 3,900   | 3,377     | 523     |
+| Val   | 836     | 724       | 112     |
+| Test  | 836     | 724       | 112     |
+
+> **Auto-downloaded in notebook** via HuggingFace `datasets` library — no manual download needed.  
+
+---
+
+## 🧠 Models Implemented
+
+### 1. Bidirectional LSTM (Baseline — Sequential Model)
+- Embedding → SpatialDropout → BiLSTM×2 → Dense → Sigmoid
+- Optimizer: Adam (lr=1e-3), EarlyStopping, ReduceLROnPlateau
+
+### 2. DistilBERT Fine-tuned (Pre-trained Transformer)
+- `distilbert-base-uncased` from HuggingFace
+- Optimizer: AdamW (lr=2e-5), Linear Warmup Scheduler
+- Trained on Google Colab T4 GPU
+
+---
+
+## 📈 Results
+
+| Model | Accuracy | Macro F1 | Phishing F1 |
+|-------|----------|----------|-------------|
+| Bidirectional LSTM | 97.1% | 94.2% | 88.9% |
+| DistilBERT (Fine-tuned) | **99.1%** | **98.1%** | **96.9%** |
+
+---
