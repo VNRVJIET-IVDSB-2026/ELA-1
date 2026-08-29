@@ -1,26 +1,81 @@
-**DEPARTMENT OF CSE-CyS,DS and AI&DS
-DEEP LEARNING APPLICATIONS -ELA-1**
+## Google Colab
 
-**1. PROBLEM STATEMENT**
-You are tasked with building a Deep Learning-based pipeline that integrates with textual email data 
-(simulating a Gmail inbox environment). Your system must accept raw email text payloads and accurately 
-classify them into distinct operational categories to automate inbox management.
+(https://colab.research.google.com/drive/1ZXTYjwrtZ9MZanur1xq-Q-IcMu7JcQEQ?usp=sharing)
 
-Choose ONE of the following implementations:
-- Track 1: Phishing & Malicious Email Classifier (Security Focus)
-- Track 2: Customer Sentiment & Urgency Router (Customer Experience Focus)
+# ELA-1 — Phishing & Malicious Email Classifier
 
-**2. TECHNICAL REQUIREMENTS & CONSTRAINTS**
-Dataset: You may use public datasets like the 'Enron Email Dataset' (Kaggle), 'SMS Spam Collection' 
-  adapted for emails, or generate a synthetic dataset of at least 1,500 labeled emails.
-Framework: Python 3.x using TensorFlow/Keras or PyTorch.
-Baseline Architecture: Implement at least one sequential model (LSTM or GRU) OR fine-tune a pre-trained 
-  Transformer model (BERT / DistilBERT from Hugging Face).
-Hardware Constraint: Utilize free-tier Google Colab (T4 GPU acceleration) for training if using Transformers.
+## Student Details
 
-**3. DELIVERABLES**
-- Source Code: A Google Colab notebook link containing well-commented code, with public access enabled.
-Project Report: A concise 3-page PDF outlining:
-  * Abstract & Data Preprocessing workflow (Text cleaning, tokenisation, padding/truncation).
-  * Model Architecture Diagram and hyperparameter choices.
-  * Evaluation Metrics (Loss/Accuracy curves, Confusion Matrix, and F1-Score).
+**Name:** SRINIKETHAN M  (23071A67A2)
+**Department:** CSE-CyS, DS and AI&DS  
+**Course:** Deep Learning Applications (ELA-1)
+
+---
+
+## Project Title
+
+### Phishing & Malicious Email Classifier using BiLSTM
+
+**Track:** Track 1 — Phishing & Malicious Email Classifier
+
+---
+
+## Project Description
+
+A deep learning-based email classification system that automatically
+classifies raw email text into two categories:
+
+- Legitimate
+- Phishing/Malicious
+
+The system performs text cleaning, tokenisation, padding and truncation,
+followed by a Bidirectional LSTM model for classification.
+
+---
+
+## Dataset
+
+A synthetic dataset containing **2,000 labeled emails** was generated,
+which satisfies the requirement of at least 1,500 labeled emails.
+
+The dataset contains:
+
+- 1,000+ legitimate email examples
+- 1,000+ phishing/malicious email examples
+- Email text
+- Class labels
+
+---
+
+## Technologies Used
+
+- Python 3.x
+- PyTorch
+- NumPy
+- Pandas
+- Scikit-learn
+- Matplotlib
+- Google Colab
+
+---
+
+## Model Architecture
+
+```text
+Raw Email
+    ↓
+Text Cleaning
+    ↓
+Tokenisation
+    ↓
+Padding / Truncation
+    ↓
+Embedding Layer
+    ↓
+Bidirectional LSTM
+    ↓
+Dropout
+    ↓
+Dense Layer
+    ↓
+Legitimate / Phishing
