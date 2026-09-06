@@ -41,14 +41,9 @@ Actual Legit    225     0
 
 ## Colab
 
-Upload the notebook to Google Colab and enable GPU if available. The notebook automatically selects CUDA when available and otherwise runs on CPU.
+https://colab.research.google.com/drive/1ZGjZBXiK4I0rWSvL8pdKjyrWLz1d5eaY?usp=sharing
 
 ## Submission
 
-Push the notebook and PDF to your personal fork of the official ELA-1 repository and open a PR using:
+Submission - M.Vashist Reddy - 23071A67A8
 
-`Submission - [Your Name] - [Your Roll Number]`
-
-## Note on results
-
-The dataset is synthetic, which is permitted by the assignment. The perfect score is specific to this controlled synthetic corpus and should not be presented as evidence of production-grade phishing detection.
